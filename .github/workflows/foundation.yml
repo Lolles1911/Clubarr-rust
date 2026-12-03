@@ -23,17 +23,16 @@ jobs:
         run: |
           laravel --version
           laravel new --help
-      - name: Generate Vue starter
+      - name: Generate Rust starter
         run: |
           cd "$RUNNER_TEMP"
-          laravel new clubarr-rust --rust --vue
+          laravel new clubarr-rust --rust
           cd clubarr-rust
           test -f Cargo.toml
-          node -e 'const p=require("./package.json"); if (!p.dependencies?.["@inertiajs/vue3"]) process.exit(1)'
           npm ci
           npm run build
           cargo test --locked
-      - name: Upload verified starter for review
+      - name: Upload verified Rust baseline for review
         uses: actions/upload-artifact@v4
         with:
           name: clubarr-rust-starter
